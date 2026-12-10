@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --doom-obsidian: #050505;
+  --doom-void: #080a09;
+  --doom-armor: #0b0e0c;
+  --doom-plate: #121714;
+  --doom-border: #1e2821;
+  --doom-border-bright: #2c3d31;
+  --doom-cloak: #238636;
+  --doom-arc: #2ea043;
+  --doom-glow: #3fb950;
+  --doom-text: #edf2ee;
+  --doom-muted: #8b9b90;
+  --doom-dim: #5a695f;
+}
+
+@theme inline {
+  --color-background: var(--doom-obsidian);
+  --color-foreground: var(--doom-text);
+  --color-doom-obsidian: var(--doom-obsidian);
+  --color-doom-void: var(--doom-void);
+  --color-doom-armor: var(--doom-armor);
+  --color-doom-plate: var(--doom-plate);
+  --color-doom-border: var(--doom-border);
+  --color-doom-border-bright: var(--doom-border-bright);
+  --color-doom-cloak: var(--doom-cloak);
+  --color-doom-arc: var(--doom-arc);
+  --color-doom-glow: var(--doom-glow);
+  --color-doom-text: var(--doom-text);
+  --color-doom-muted: var(--doom-muted);
+  --color-doom-dim: var(--doom-dim);
+  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+}
+
+html,
+body {
+  background-color: var(--doom-obsidian);
+  color: var(--doom-text);
+  font-family: var(--font-sans);
+}
