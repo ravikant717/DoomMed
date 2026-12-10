@@ -44,9 +44,17 @@ class Settings(BaseSettings):
                 parsed = json.loads(raw)
                 if not isinstance(parsed, list):
                     raise ValueError("CORS_ORIGINS JSON value must be a list.")
-                return [str(origin).strip() for origin in parsed if str(origin).strip()]
-            return [origin.strip() for origin in raw.split(",") if origin.strip()]
-        return value
+                items = [str(origin) for origin in parsed]
+            else:
+                items = raw.split(",")
+        else:
+            items = [str(origin) for origin in value]
+
+        return [
+            cleaned
+            for item in items
+            if (cleaned := item.strip().strip("'\"").rstrip("/"))
+        ]
 
     @field_validator("cors_origin_regex", mode="before")
     @classmethod
